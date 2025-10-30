@@ -25,10 +25,9 @@ app.get('/', (req: Request, res: Response) => {
 app.use('/weather', weatherRoutes);
 
 const port: number = ENV.PORT || 3000;
-// prisma.$connect().then(() => {
-//     console.log('✅ Connected to PostgreSQL with Prisma');
-//     app.listen(port, () => console.log(`🚀 Server running on port ${port}`));
-// }).catch((err: any) => {
-//     console.error('❌ Failed to connect to PostgreSQL:', err);
-// });;
-app.listen(port, () => console.log('server running'));
+prisma.$connect().then(() => {
+    console.log('✅ Connected to PostgreSQL with Prisma');
+    app.listen(port, () => console.log(`🚀 Server running on port ${port}`));
+}).catch((err: any) => {
+    console.error('❌ Failed to connect to PostgreSQL:', err);
+});;

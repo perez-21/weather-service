@@ -6,8 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "tsc",
-    "dev": "tsx src/index.ts",
-    "exp": "node src/index.ts --watch",
+    "dev": "npx tsx src/index.ts",
     "start": "node dist/index.js"
   },
   "keywords": [],
@@ -15,6 +14,9 @@
   "license": "ISC",
   "packageManager": "pnpm",
   "type": "module",
+  "prisma": {
+    "seed": "npx tsx prisma/seed.ts"
+  },
   "dependencies": {
     "@prisma/client": "^6.18.0",
     "cors": "^2.8.5",

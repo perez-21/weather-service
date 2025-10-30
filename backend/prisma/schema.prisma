@@ -10,28 +10,66 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
-  id      Int      @id @default(autoincrement())
-  email   String   @unique
-  name    String?
-  posts   Post[]
-  profile Profile?
+model City {
+  @@map("city")
+  id String @db.Uuid @id @default(uuid())
+  name String 
+  country Country @relation(fields: [countryId], references: [name])
+  countryId String
+  latitude Decimal  @db.Decimal(8, 5)
+  longitude Decimal @db.Decimal(9, 5)
+  lastSearched DateTime? @map("last_searched")
+  searchCount Int @default(0) @map("search_count")
+
+  currentWeather CurrentWeather?
+  forecasts Forecast[]
+
+  @@unique([name, countryId])
+  @@unique([latitude, longitude])
 }
 
-model Post {
-  id        Int      @id @default(autoincrement())
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  title     String   @db.VarChar(255)
-  content   String?
-  published Boolean  @default(false)
-  author    User     @relation(fields: [authorId], references: [id])
-  authorId  Int
+model Country {
+  @@map("country")
+  name String @id
+  cities City[]
 }
 
-model Profile {
-  id     Int     @id @default(autoincrement())
-  bio    String?
-  user   User    @relation(fields: [userId], references: [id])
-  userId Int     @unique
+model CurrentWeather {
+  @@map("current_weather")
+  id String @db.Uuid @id @default(uuid())
+  city City @relation(fields: [cityId], references: [id])
+  cityId String @db.Uuid @unique @map("city_id")
+  timestamp DateTime
+  temperature Decimal @db.Decimal(4, 1)
+  humidity Int 
+  windSpeed Decimal @db.Decimal(4, 1) @map("wind_speed")
+  windDirection Int @map("wind_direction")
+  pressure Int
+  weatherMain String @map("weather_main")
+  weatherDesc String @map("weather_desc")
+  sunrise DateTime
+  sunset DateTime
+  lastUpdated DateTime
+
+}
+
+model Forecast {
+  @@map("forecast")
+  id String @db.Uuid @id @default(uuid())
+  city City @relation(fields: [cityId], references: [id])
+  cityId String @db.Uuid @map("city_id")
+  forecastDate DateTime
+  temperature Decimal @db.Decimal(4, 1)
+  humidity Int 
+  windSpeed Decimal @db.Decimal(4, 1) @map("wind_speed")
+  windDirection Int @map("wind_direction")
+  pressure Int
+  weatherMain String @map("weather_main")
+  weatherDesc String @map("weather_desc")
+  rainVolume Int
+  probability Decimal @db.Decimal(3, 2)
+  sunrise DateTime
+  sunset DateTime
+  lastUpdated DateTime
+
 }
