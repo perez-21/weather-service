@@ -2,11 +2,14 @@ import { CurrentWeather, Forecasts, Condition } from "../shared/types"
 import WeatherRepository from "../repositories/weather.repository";
 
 export async function getCurrent(city: string, country: string) {
-  // TODO use db/repo layer to fetch city
   try {
-    const currentWeather = await WeatherRepository.getCurrent(city, country)
+    const result = await WeatherRepository.getCurrent(city, country)
 
-    return {success: true, message: "good thing happened", currentWeather}
+    // TODO: proper error message
+    if (!result.success) {
+      return {success: false, message: "Couldn't fetch current weather"}
+    }
+    return {success: true, message: "good thing happened", currentWeather: result.currentWeather}
   }
   catch (error) {
     console.error(error)
@@ -15,12 +18,16 @@ export async function getCurrent(city: string, country: string) {
 }
 
 export async function getForecasts(city: string, country: string) {
-  // TODO use db/repo layer to fetch city
   try {
 
-    const forecasts = await WeatherRepository.getForecasts(city, country)
+    // TODO: proper error message
+    const result = await WeatherRepository.getForecasts(city, country)
 
-    return {success: true, message: "good thing happened", forecasts}
+    if (!result.success) {
+      return {success: false, message: "Couldn't fetch weather forecasts"}
+    }
+
+    return {success: true, message: "good thing happened", forecasts: result.forecasts}
   }
   catch (error) {
     console.error(error)

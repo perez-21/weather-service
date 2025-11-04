@@ -9,7 +9,7 @@ export default class WeatherRepository {
       }); 
 
       if (!city) {
-        return { success: false, message: "" };
+        return { success: false, message: "" }; // TODO: proper error message
       }
       const currentWeather = await prismaClient.currentWeather.findUnique({
         where: { cityId: city.id },
@@ -28,8 +28,12 @@ export default class WeatherRepository {
         where: { name_countryId: { name: cityName, countryId: country } },
       });
 
+      if (!city) {
+        return {success: false, message: ''} // TODO: proper error message
+      }
+
       const forecasts = await prismaClient.forecast.findMany({
-        where: { cityId: city?.id },
+        where: { cityId: city.id },
       });
 
       return { success: true, forecasts };

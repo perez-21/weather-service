@@ -5,15 +5,15 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "tsc-watch --onSuccess \"node dist/index.js\"",
     "build": "tsc",
-    "dev": "npx tsx src/index.ts",
     "start": "node dist/index.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm",
-  "type": "module",
+  "type": "commonjs",
   "prisma": {
     "seed": "npx tsx prisma/seed.ts"
   },
@@ -23,13 +23,15 @@
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "helmet": "^8.1.0",
-    "hpp": "^0.2.3",
-    "xss": "^1.0.15"
+    "hpp": "^0.2.3"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.4",
+    "@types/hpp": "^0.2.7",
     "@types/node": "^24.9.1",
     "prisma": "^6.18.0",
+    "tsc-watch": "^7.2.0",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3"
   }
