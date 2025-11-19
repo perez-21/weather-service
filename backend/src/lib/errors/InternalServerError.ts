@@ -1,9 +1,9 @@
 import CustomError from "./CustomError";
-
-type InternalServerErrorCode = "ERR_UNK";
-export default class InternalServerError extends CustomError<InternalServerErrorCode> {
+import { ErrorCode } from "../../shared/types";
+import { ErrorCodes, HttpStatuses } from "../../shared/constants";
+export default class InternalServerError extends CustomError<ErrorCode> {
   constructor(message?: string) {
     
-    super({message: message || "Something went wrong", statusCode: 500, code: "ERR_UNK"});
+    super({message: message || "Something went wrong", statusCode: HttpStatuses.INTERNAL_SERVER_ERROR, code: ErrorCodes.ERR_UNK});
   }
 }

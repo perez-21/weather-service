@@ -1,3 +1,5 @@
+import { HttpStatuses, ErrorCodes } from "./constants";
+
 export enum Condition {
   PARTLY_CLOUDY = "Partly Cloudy",
   CLOUDY = "Cloudy",
@@ -33,3 +35,7 @@ export interface Forecasts {
   country: string;
   forecasts: Forecast[];
 }
+
+export type HttpStatus = typeof HttpStatuses[keyof typeof HttpStatuses];
+
+export type ErrorCode = typeof ErrorCodes[keyof typeof ErrorCodes];

@@ -1,36 +1,26 @@
 import { CurrentWeather, Forecasts, Condition } from "../shared/types"
 import WeatherRepository from "../repositories/weather.repository";
+import { CustomError } from "../lib/errors";
 
-export async function getCurrent(city: string, country: string) {
+export async function getCurrent(city: string, countryId: string) {
   try {
-    const result = await WeatherRepository.getCurrent(city, country)
+    const result = await WeatherRepository.getCurrent(city, countryId)
 
-    // TODO: proper error message
-    if (!result.success) {
-      return {success: false, message: "Couldn't fetch current weather"}
-    }
-    return {success: true, message: "good thing happened", currentWeather: result.currentWeather}
+    return {success: true, currentWeather: result.currentWeather}
   }
   catch (error) {
-    console.error(error)
-    return {success: false, message: "some bad thing happened"}
+    throw error
   }
 }
 
-export async function getForecasts(city: string, country: string) {
+export async function getForecasts(city: string, countryId: string) {
   try {
 
-    // TODO: proper error message
-    const result = await WeatherRepository.getForecasts(city, country)
+    const result = await WeatherRepository.getForecasts(city, countryId)
 
-    if (!result.success) {
-      return {success: false, message: "Couldn't fetch weather forecasts"}
-    }
-
-    return {success: true, message: "good thing happened", forecasts: result.forecasts}
+    return {success: true, forecasts: result.forecasts}
   }
   catch (error) {
-    console.error(error)
-    return {success: false, message: "some bad thing happened"}
+    throw error
   }
 }

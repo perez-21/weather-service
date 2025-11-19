@@ -23,7 +23,9 @@
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "helmet": "^8.1.0",
-    "hpp": "^0.2.3"
+    "hpp": "^0.2.3",
+    "joi": "^18.0.1",
+    "node-cache": "^5.1.2"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
